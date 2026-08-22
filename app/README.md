@@ -1,6 +1,14 @@
 # SUP Salento — come si usa
 
-## Aprire la pagina
+## Online (anche dal telefono, ovunque)
+
+**https://gabrieleciurlia-mio.github.io/sup-salento/**
+
+Pubblicata su GitHub Pages dal repository `gabrieleciurlia-mio/sup-salento`. Ogni `git push` su
+`main` la aggiorna da solo (workflow `.github/workflows/pages.yml`, pubblica la cartella `app/`).
+Sul telefono conviene aggiungerla alla schermata Home: diventa un'icona come un'app.
+
+## Aprire la pagina in locale
 
 Doppio clic su **`Apri SUP Salento.command`**.
 
@@ -9,10 +17,13 @@ Parte un piccolo server locale (`python3 -m http.server 8777`) e si apre il brow
 caricati da `file://`, e la pagina resterebbe vuota. Provato: da `file://` il verdetto non si
 popola, da `localhost` sì.
 
+Il server stampa anche l'indirizzo per il telefono sulla stessa rete Wi-Fi
+(`http://<ip-del-mac>:8777`), utile quando si sta lavorando a una modifica non ancora pubblicata.
+
 Da terminale, in alternativa:
 
 ```bash
-cd app && npm run serve      # poi http://localhost:8000
+python3 scripts/server.py 8777
 ```
 
 ## Come è organizzata

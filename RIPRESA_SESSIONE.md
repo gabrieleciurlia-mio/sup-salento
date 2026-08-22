@@ -20,7 +20,8 @@ non MYLOS.
 
 | | |
 |---|---|
-| Come si apre | doppio clic su `app/Apri SUP Salento.command` (serve localhost, non `file://`) |
+| Online | **https://gabrieleciurlia-mio.github.io/sup-salento/** — GitHub Pages, repo pubblico `gabrieleciurlia-mio/sup-salento`, si aggiorna a ogni push su `main` |
+| In locale | doppio clic su `app/Apri SUP Salento.command` (serve localhost, non `file://`); il server stampa anche l'indirizzo per il telefono sul Wi-Fi di casa |
 | Backend | nessuno: tutto nel browser, dati in diretta da Open-Meteo |
 | Spot | 12 (6 adriatici, 6 ionici, incluso il lago Alimini come piano B) |
 | Fonti | 7 modelli meteo + 4 modelli d'onda + ensemble a 40 membri |
@@ -70,7 +71,8 @@ mostra al massimo una giornata**.
    espongono CORS, ISPRA non ha API pubblica).
 3. **Ordinanza diporto di Gallipoli**: quella trovata è del 2024. Se esce l'edizione aggiornata,
    ricontrollare il limite dei 300 m.
-4. La pagina non è pubblicata online: gira solo su questo Mac.
+4. Il sito online è stato aperto e controllato subito dopo il primo deploy (nessun errore, dati
+   veri, 84 riquadri): non è stato ancora usato dal telefono in mobilità.
 
 ## Se ci si torna
 
