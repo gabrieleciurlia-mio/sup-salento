@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SUP Salento — dove si esce oggi</title>
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="testata">
+  <div>
+    <h1>SUP Salento</h1>
+    <p class="sottotitolo">Da Lecce: quale versante, quale spot, quale ora — nei prossimi 7 giorni</p>
+  </div>
+  <div class="comandi">
+    <label>Livello
+      <select id="profilo">
+        <option value="principiante">principiante</option>
+        <option value="intermedio">intermedio</option>
+        <option value="esperto">esperto</option>
+      </select>
+    </label>
+    <button id="tema" type="button" title="tema chiaro/scuro" aria-label="cambia tema">◐</button>
+    <button id="aggiorna" type="button">aggiorna</button>
+  </div>
+</header>
+
+<div id="banner" class="banner" hidden></div>
+
+<section id="verdetto" class="verdetto" aria-live="polite"></section>
+
+<section class="blocco">
+  <h2>Scegli giorno e spot</h2>
+  <p class="muto">Ogni riquadro è la finestra migliore di quel giorno: punteggio, orario e affidabilità
+    (pallino pieno = alta). <strong>Clicca un riquadro</strong> per vedere solo quel giorno.</p>
+  <div id="settimana" class="tabella-scroll"></div>
+</section>
+
+<section id="dettaglio" class="blocco">
+  <div class="intestazione-giorno">
+    <div>
+      <h2 id="dettaglio-nome">—</h2>
+      <p class="muto" id="dettaglio-meta"></p>
+    </div>
+    <div id="badge-giorno"></div>
+  </div>
+
+  <figure class="ore">
+    <figcaption>Ora per ora: quanto è adatta ogni ora della giornata — <strong>clicca una barra</strong>
+      per i dettagli di quell'ora. Le fasce grigie sono ore in cui non si esce.</figcaption>
+    <div class="tela tela-ore"><canvas id="g-ore"></canvas></div>
+  </figure>
+
+  <div class="colonne">
+    <div id="dettaglio-valori" class="valori"></div>
+    <div class="colonna-destra">
+      <figure class="rosa-box">
+        <div id="rosa" class="rosa"></div>
+        <figcaption>In rosso le direzioni da cui il vento ti spinge al largo, in verde quelle che ti
+          riportano a riva. Il raggio azzurro è quanto mare libero c'è da quella direzione.</figcaption>
+      </figure>
+      <div id="tabella-modelli" class="modelli-box"></div>
+    </div>
+  </div>
+
+  <details class="approfondimento">
+    <summary>Andamento della giornata: vento, onda, temperature</summary>
+    <div class="grafici">
+      <figure>
+        <figcaption>Vento e raffiche — la banda chiara è il disaccordo fra i 7 modelli</figcaption>
+        <div class="tela"><canvas id="g-vento"></canvas></div>
+      </figure>
+      <figure id="box-onda">
+        <figcaption>Altezza d'onda (mediana di 4 modelli)</figcaption>
+        <div class="tela"><canvas id="g-onda"></canvas></div>
+      </figure>
+      <figure>
+        <figcaption>Temperature aria e acqua</figcaption>
+        <div class="tela"><canvas id="g-temperature"></canvas></div>
+      </figure>
+      <figure id="box-corrente">
+        <figcaption>Corrente</figcaption>
+        <div class="tela"><canvas id="g-corrente"></canvas></div>
+      </figure>
+    </div>
+  </details>
+</section>
+
+<section class="blocco">
+  <details class="approfondimento">
+    <summary>Mappa degli spot</summary>
+    <div id="mappa" class="mappa"></div>
+    <p class="legenda">
+      <span class="chip verde">≥70 si esce</span>
+      <span class="chip giallo">45-69 valutare</span>
+      <span class="chip rosso">&lt;45 meglio no</span>
+      <span class="chip nero">✕ veto</span>
+      <span class="muto">la freccia indica dove va il vento</span>
+    </p>
+  </details>
+</section>
+
+<section class="blocco sicurezza">
+  <h2>Regole e sicurezza</h2>
+
+  <div class="colonne">
+    <div class="scheda">
+      <h3>Cosa dice la Guardia Costiera</h3>
+      <p>Su <strong>entrambi i versanti</strong> il SUP è disciplinato come tavola a remi, con gli stessi limiti:</p>
+      <ul>
+        <li><strong>vietato oltre 300 metri dalla costa</strong> (art. 26 c.1 lett. e)</li>
+        <li><strong>cintura di salvataggio omologata con fischietto</strong> fuori dall'area riservata alla balneazione (art. 25 c.2)</li>
+        <li>vietato <strong>di notte</strong> (art. 26 c.1 lett. f) e <strong>in condizioni meteomarine non favorevoli</strong> (lett. a)</li>
+        <li>obbligo di <strong>interrompere l'uscita se le condizioni cambiano</strong> (art. 25 c.4)</li>
+        <li>almeno <strong>5 metri dai bagnanti</strong>; 200 m da navi e galleggianti (500 se militari); 100 m dai segnali sub; 50 m dalle foci</li>
+        <li>vietato <strong>dentro i porti</strong> e sulle rotte di accesso (art. 26 c.2)</li>
+        <li>età minima 14 anni (8 se assistiti da istruttore)</li>
+      </ul>
+      <p class="muto">Adriatico: Circondario di Otranto (da Squinzano a Castro), <em>Disciplina del diporto nautico 2026</em>, Capo IX.
+      Ionio: Circondario di Gallipoli (da Punta Prosciutto a Diso), ordinanza 04/2024, Capo IX — la più recente pubblicata che ho trovato: se esce l'edizione aggiornata, ricontrollare.</p>
+    </div>
+
+    <div class="scheda">
+      <h3>Prima di partire</h3>
+      <ul class="checklist">
+        <li>leash sempre allacciato</li>
+        <li>cintura di salvataggio con fischietto</li>
+        <li>telefono in custodia stagna</li>
+        <li>dire a qualcuno dove vai e a che ora rientri</li>
+        <li>partire controvento: si torna col vento a favore, non il contrario</li>
+        <li>acqua, crema solare, cappello</li>
+        <li>guardare il mare prima di entrare: se non somiglia a quello che c'è scritto qui, vince il mare</li>
+      </ul>
+      <p class="emergenza"><strong>1530</strong> numero blu emergenza in mare · <strong>112</strong> emergenze</p>
+    </div>
+
+    <div class="scheda avvertenza">
+      <h3>Cosa questa pagina non sa</h3>
+      <ul>
+        <li>I modelli d'onda hanno celle da 5 a 25 km: sull'Adriatico la cella usata può stare a 11-20 km dallo spot. Il vento è a risoluzione più fine ed è il dato che distingue davvero uno spot dall'altro.</li>
+        <li>Correnti locali, risacca sotto costa, rip current e onda riflessa dagli scogli <strong>non sono modellate</strong>.</li>
+        <li>La brezza di mare del pomeriggio è spesso sottostimata dai modelli globali.</li>
+        <li>Oltre 3-4 giorni la previsione serve a farsi un'idea, non a decidere: guarda l'affidabilità.</li>
+      </ul>
+      <p class="muto">Dati: Open-Meteo — 7 modelli meteo (ECMWF, GFS, ICON, Météo-France, UKMO, JMA, ICON-2I di ARPAE)
+      e 4 modelli d'onda (EWAM, MFWAM, GWAM, ECMWF WAM), più l'ensemble ICON a 40 membri.
+      Aggiornato: <span id="aggiornato">—</span>.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="pie">
+  <p class="muto">Uso personale. Nessun dato lascia il telefono: la pagina parla solo con Open-Meteo.</p>
+</footer>
+
+<script src="vendor/leaflet.js"></script>
+<script src="vendor/chart.umd.js"></script>
+<script type="module">
+  import { avvia } from './js/ui.js';
+  avvia().catch((e) => {
+    document.getElementById('banner').hidden = false;
+    document.getElementById('banner').className = 'banner errore';
+    document.getElementById('banner').textContent = `Errore: ${e.message}`;
+  });
+</script>
+</body>
+</html>

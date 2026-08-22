@@ -1,0 +1,11 @@
+{
+  "name": "sup-salento",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Landing page condizioni SUP nel Salento: nessuna dipendenza, nessun build.",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "serve": "python3 -m http.server 8000"
+  }
+}

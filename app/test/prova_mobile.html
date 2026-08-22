@@ -1,0 +1,14 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>prova 390</title>
+<style>body{margin:0;background:#ddd;font:12px sans-serif}
+iframe{width:390px;height:1600px;border:1px solid #999;background:#fff;display:block}</style></head>
+<body><iframe src="../index.html"></iframe>
+<script>
+window.addEventListener("load",()=>{setTimeout(()=>{
+  const d=document.querySelector("iframe").contentDocument;
+  const w=d.documentElement.clientWidth;
+  const out=[...d.querySelectorAll("*")].filter(e=>{const r=e.getBoundingClientRect();
+    return r.right>w+1 && r.width>0 && !e.closest(".tabella-scroll") && !e.closest(".mappa");})
+    .map(e=>`${e.tagName}.${(e.className+"").split(" ")[0]}=${Math.round(e.getBoundingClientRect().right)}`);
+  document.title="M w="+w+" scroll="+d.documentElement.scrollWidth+" :: "+(out.length?out.slice(0,10).join(" | "):"nessuno sfora");
+},5000)});
+</script></body></html>
